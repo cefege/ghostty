@@ -1248,6 +1248,13 @@ fn selectionScrollTick(self: *Surface) !void {
     try self.queueRender();
 }
 
+/// cmux fork: public wrapper so embedders that own the PTY (manual IO
+/// backend) can drive the same child-exited path used by the exec backend.
+/// Delete when upstream exposes an equivalent entry point.
+pub fn notifyChildExited(self: *Surface, info: apprt.surface.Message.ChildExited) void {
+    self.childExited(info);
+}
+
 fn childExited(self: *Surface, info: apprt.surface.Message.ChildExited) void {
     // Mark our flag that we exited immediately
     self.child_exited = true;

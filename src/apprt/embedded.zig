@@ -2017,6 +2017,22 @@ pub const CAPI = struct {
         ptr.core_surface.close();
     }
 
+    /// cmux fork: drive Surface.childExited from an embedder that owns the
+    /// PTY (manual IO backend). Hits the same code path as the exec backend
+    /// so wait_after_command, the "Process exited" banner, and abnormal-exit
+    /// detection all apply uniformly. Delete when upstream exposes an
+    /// equivalent API.
+    export fn ghostty_surface_notify_child_exited(
+        ptr: *Surface,
+        exit_code: u32,
+        runtime_ms: u64,
+    ) void {
+        ptr.core_surface.notifyChildExited(.{
+            .exit_code = exit_code,
+            .runtime_ms = runtime_ms,
+        });
+    }
+
     /// Request that the surface split in the given direction.
     export fn ghostty_surface_split(ptr: *Surface, direction: apprt.action.SplitDirection) void {
         _ = ptr.app.performAction(

@@ -1164,6 +1164,10 @@ GHOSTTY_API void ghostty_surface_mouse_scroll(ghostty_surface_t,
 GHOSTTY_API void ghostty_surface_mouse_pressure(ghostty_surface_t, uint32_t, double);
 GHOSTTY_API void ghostty_surface_ime_point(ghostty_surface_t, double*, double*, double*, double*);
 GHOSTTY_API void ghostty_surface_request_close(ghostty_surface_t);
+// cmux fork: drive Surface.childExited from an embedder that owns the PTY
+// (manual IO backend). Same path as the exec backend so wait_after_command
+// + "Process exited" banner + abnormal-exit detection all apply uniformly.
+GHOSTTY_API void ghostty_surface_notify_child_exited(ghostty_surface_t, uint32_t, uint64_t);
 GHOSTTY_API void ghostty_surface_split(ghostty_surface_t, ghostty_action_split_direction_e);
 GHOSTTY_API void ghostty_surface_split_focus(ghostty_surface_t,
                                                 ghostty_action_goto_split_e);
